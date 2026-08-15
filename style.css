@@ -1,0 +1,243 @@
+/* style.css - All Styling */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460);
+}
+
+/* Wrapper */
+.wrapper {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    padding: 20px;
+}
+
+/* ======================== */
+/*     CALCULATOR SIDE      */
+/* ======================== */
+
+.calculator {
+    background: #1e1e2e;
+    border-radius: 20px;
+    padding: 25px;
+    width: 320px;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+.calculator h2 {
+    text-align: center;
+    color: #fff;
+    margin-bottom: 15px;
+    font-size: 22px;
+    letter-spacing: 2px;
+}
+
+/* Display */
+.display {
+    background: #2a2a3e;
+    border-radius: 12px;
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    text-align: right;
+    min-height: 90px;
+}
+
+.expression {
+    color: #888;
+    font-size: 14px;
+    min-height: 20px;
+    word-break: break-all;
+    margin-bottom: 5px;
+}
+
+.result {
+    color: #fff;
+    font-size: 36px;
+    font-weight: bold;
+    word-break: break-all;
+}
+
+.error {
+    color: #ff4757 !important;
+    font-size: 22px !important;
+}
+
+/* Buttons */
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.btn {
+    padding: 18px;
+    border: none;
+    border-radius: 12px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn:hover  { transform: scale(1.05); opacity: 0.9; }
+.btn:active { transform: scale(0.95); }
+
+.number   { background: #2d2d44; color: #fff; }
+.operator { background: #3a3a5c; color: #a78bfa; }
+.clear    { background: #ff4757; color: #fff; }
+.delete   { background: #ff6b81; color: #fff; }
+.equal    {
+    background: linear-gradient(135deg, #7c3aed, #a78bfa);
+    color: #fff;
+}
+
+/* ======================== */
+/*      HISTORY SIDE        */
+/* ======================== */
+
+.history-panel {
+    background: #1e1e2e;
+    border-radius: 20px;
+    padding: 20px;
+    width: 300px;
+    max-height: 580px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+
+/* Header */
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.history-header h3 {
+    color: #a78bfa;
+    font-size: 18px;
+}
+
+.clear-all-btn {
+    background: #ff4757;
+    color: #fff;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    transition: 0.2s;
+}
+
+.clear-all-btn:hover { background: #ff6b81; }
+
+/* Search */
+.search-box {
+    width: 100%;
+    padding: 10px 15px;
+    background: #2a2a3e;
+    border: 1px solid #3a3a5c;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 14px;
+    margin-bottom: 10px;
+    outline: none;
+}
+
+.search-box:focus { border-color: #a78bfa; }
+
+/* Count */
+.history-count {
+    color: #888;
+    font-size: 12px;
+    margin-bottom: 10px;
+    text-align: right;
+}
+
+/* List */
+.history-list {
+    list-style: none;
+    overflow-y: auto;
+    flex: 1;
+}
+
+/* Each Item */
+.history-list li {
+    background: #2a2a3e;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 8px;
+    cursor: pointer;
+    transition: 0.2s;
+    border-left: 3px solid #a78bfa;
+    position: relative;
+}
+
+.history-list li:hover {
+    background: #3a3a5c;
+    transform: translateX(3px);
+}
+
+.hist-expr   { color: #aaa; font-size: 12px; margin-bottom: 4px; }
+.hist-result { color: #fff; font-size: 18px; font-weight: bold; }
+.hist-time   { color: #666; font-size: 11px; margin-top: 4px; }
+
+/* Delete Button */
+.delete-btn {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: none;
+    border: none;
+    color: #ff4757;
+    font-size: 14px;
+    cursor: pointer;
+    padding: 2px 6px;
+    border-radius: 4px;
+    transition: 0.2s;
+}
+
+.delete-btn:hover {
+    background: #ff4757;
+    color: #fff;
+}
+
+/* No History */
+.no-history {
+    text-align: center;
+    color: #555;
+    margin-top: 40px;
+    line-height: 2;
+    font-size: 14px;
+}
+
+/* Scrollbar */
+.history-list::-webkit-scrollbar { width: 5px; }
+.history-list::-webkit-scrollbar-thumb {
+    background: #a78bfa;
+    border-radius: 5px;
+}
+
+/* Responsive */
+@media (max-width: 680px) {
+    .wrapper {
+        flex-direction: column;
+        align-items: center;
+    }
+    .history-panel {
+        width: 320px;
+        max-height: 300px;
+    }
+}
