@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="wrapper">
+
+    <!-- Calculator Side -->
+    <div class="calculator">
+        <h2>🧮 Calculator</h2>
+
+        <!-- Display -->
+        <div class="display">
+            <div class="expression" id="expression"></div>
+            <div class="result" id="result">0</div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="buttons">
+            <button class="btn clear"    onclick="clearAll()">AC</button>
+            <button class="btn delete"   onclick="deleteLast()">⌫</button>
+            <button class="btn operator" onclick="appendValue('%')">%</button>
+            <button class="btn operator" onclick="appendValue('/')">÷</button>
+
+            <button class="btn number"   onclick="appendValue('7')">7</button>
+            <button class="btn number"   onclick="appendValue('8')">8</button>
+            <button class="btn number"   onclick="appendValue('9')">9</button>
+            <button class="btn operator" onclick="appendValue('*')">×</button>
+
+            <button class="btn number"   onclick="appendValue('4')">4</button>
+            <button class="btn number"   onclick="appendValue('5')">5</button>
+            <button class="btn number"   onclick="appendValue('6')">6</button>
+            <button class="btn operator" onclick="appendValue('-')">−</button>
+
+            <button class="btn number"   onclick="appendValue('1')">1</button>
+            <button class="btn number"   onclick="appendValue('2')">2</button>
+            <button class="btn number"   onclick="appendValue('3')">3</button>
+            <button class="btn operator" onclick="appendValue('+')">+</button>
+
+            <button class="btn number"   onclick="appendValue('00')">00</button>
+            <button class="btn number"   onclick="appendValue('0')">0</button>
+            <button class="btn number"   onclick="appendValue('.')">.</button>
+            <button class="btn equal"    onclick="calculate()">=</button>
+        </div>
+    </div>
+
+    <!-- History Side -->
+    <div class="history-panel">
+        <div class="history-header">
+            <h3>📋 History</h3>
+            <button class="clear-all-btn" onclick="clearHistory()">
+                🗑️ Clear All
+            </button>
+        </div>
+
+        <!-- Search Box -->
+        <input
+            type="text"
+            id="searchInput"
+            class="search-box"
+            placeholder="🔍 Search history..."
+            oninput="searchHistory()"
+        />
+
+        <!-- Count -->
+        <p class="history-count" id="historyCount">0 calculations</p>
+
+        <!-- History List -->
+        <ul class="history-list" id="historyList"></ul>
+
+        <!-- Empty Message -->
+        <div class="no-history" id="noHistory">
+            <p>📭 No history yet!</p>
+            <p>Start calculating...</p>
+        </div>
+    </div>
+
+</div>
+
+      <script src="script.js"></script>
+    <script src="history.js"></script>
+
+</body>
+</html>
